@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+.env
+NaviBot.excalidraw
+test_viz.html
