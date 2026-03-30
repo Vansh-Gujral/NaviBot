@@ -10,7 +10,6 @@ def get_ai_verdict(map_name, results_list):
         for r in results_list
     ])
 
-    # CLEANER PROMPT: No prefixes allowed
     system_msg = "You are a Senior Algorithm Engineer. Output ONLY a 2-sentence technical analysis. Do not include labels like 'AI Verdict:' or 'Analysis:'."
     
     user_msg = f"""
@@ -29,7 +28,7 @@ def get_ai_verdict(map_name, results_list):
             {"role": "user", "content": user_msg}
         ],
         model="llama-3.3-70b-versatile",
-        temperature=0.1, # Lower temperature = less "creativity" / garbage
+        temperature=0.1, 
     )
 
     return chat_completion.choices[0].message.content.strip()
