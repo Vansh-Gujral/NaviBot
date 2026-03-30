@@ -14,6 +14,8 @@ from algorithms import (
     jump_point_search, rrt_search
 )
 
+from analytics import get_ai_verdict
+
 app = FastAPI()
 
 # --- CORS Configuration ---
@@ -136,3 +138,34 @@ async def run_simulation(
         "visited_order": visited,
         "metrics": log_entry.results_data
     }
+
+@app.post("/analytics/verdict/{map_id}")
+async def generate_verdict(map_id: uuid.UUID, session: Session = Depends(get_session)):
+    # 1. Get the Map name
+    db_map = session.get(GridMap, map_id)
+    if not db_map:
+        raise HTTPException(status_code=404, detail="Map not found")
+
+    # 2. Get the latest logs for this map (e.g., the last 5 runs)
+    statement = select(SimulationLog).where(SimulationLog.map_id == map_id).order_by(SimulationLog.timestamp.desc()).limit(5)
+    logs = session.exec(statement).all()
+    
+    if not logs:
+        return {"verdict": "No simulation data available for analysis yet."}
+
+    # 3. Format the data for Groq
+    results_for_ai = [log.results_data for log in logs]
+
+    # 4. Call Groq
+    try:
+        verdict_text = get_ai_verdict(db_map.name, results_for_ai)
+        
+        # 5. Save the verdict back to the latest log entry
+        latest_log = logs[0]
+        latest_log.verdict = verdict_text
+        session.add(latest_log)
+        session.commit()
+        
+        return {"verdict": verdict_text}
+    except Exception as e:
+        return {"error": f"Groq API Error: {str(e)}"}
