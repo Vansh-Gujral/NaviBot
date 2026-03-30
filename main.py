@@ -5,8 +5,8 @@ from fastapi import FastAPI, Depends, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from sqlmodel import Session, select
 import traceback 
-
 from pydantic import BaseModel
+from analytics import get_ai_verdict
 
 # Internal Imports
 from database import engine, create_db_and_tables, get_session
@@ -17,7 +17,13 @@ from algorithms import (
     jump_point_search, rrt_search
 )
 
-from analytics import get_ai_verdict
+# Import your new sorting logic
+from sorting_algos import (
+    bubble_sort, selection_sort, insertion_sort_visual,
+    merge_sort_visual, quick_sort_visual, heap_sort_visual,
+    counting_sort_visual, radix_sort_visual, bucket_sort_visual
+)
+
 
 app = FastAPI()
 
@@ -31,9 +37,31 @@ app.add_middleware(
     allow_credentials=True,
 )
 
+# Define the constant at the top of main.py
+SORTING_ID = uuid.UUID("00000000-0000-0000-0000-000000000000")
+
 @app.on_event("startup")
 def on_startup():
     create_db_and_tables()
+    
+    # NEW: Ensure the Sorting ID exists to prevent ForeignKeyViolation
+    with Session(engine) as session:
+        existing = session.exec(select(GridMap).where(GridMap.id == SORTING_ID)).first()
+        if not existing:
+            sorting_placeholder = GridMap(
+                id=SORTING_ID,
+                name="Global Sorting Bench",
+                is_builtin=True,
+                config={
+                    "grid_size": [0, 0], 
+                    "start_node": [0, 0], 
+                    "end_node": [0, 0], 
+                    "walls": []
+                }
+            )
+            session.add(sorting_placeholder)
+            session.commit()
+            print("✅ Database Synchronized: Sorting Placeholder Created.")
 
 # --- Map Management APIs ---
 
@@ -65,6 +93,85 @@ async def save_or_update_map(
 @app.get("/maps")
 async def list_maps(session: Session = Depends(get_session)):
     return session.exec(select(GridMap)).all()
+
+
+# --- SORTING ALGORITHMS API ---
+
+class SortRequest(BaseModel):
+    array: List[int]
+
+@app.post("/simulate/sort/{algo_name}")
+async def run_sorting(
+    algo_name: str, 
+    data: SortRequest, 
+    session: Session = Depends(get_session)
+):
+    start_perf = time.perf_counter()
+    arr = data.array
+    steps = []
+
+    # --- Sorting Orchestrator ---
+    try:
+        if algo_name == "bubble":
+            steps = bubble_sort(arr)
+        elif algo_name == "selection":
+            steps = selection_sort(arr)
+        elif algo_name == "insertion":
+            steps = insertion_sort_visual(arr)
+        elif algo_name == "merge":
+            steps = merge_sort_visual(arr)
+        elif algo_name == "quick":
+            steps = quick_sort_visual(arr)
+        elif algo_name == "heap":
+            steps = heap_sort_visual(arr)
+        elif algo_name == "counting":
+            steps = counting_sort_visual(arr)
+        elif algo_name == "radix":
+            steps = radix_sort_visual(arr)
+        elif algo_name == "bucket":
+            steps = bucket_sort_visual(arr)
+        else:
+            raise HTTPException(status_code=400, detail=f"Sorting algorithm '{algo_name}' not supported.")
+    
+    except Exception as e:
+        print(f"Sorting Error: {e}")
+        raise HTTPException(status_code=500, detail="Internal Algorithm Failure")
+
+    execution_time_ms = (time.perf_counter() - start_perf) * 1000
+
+    # --- Telemetry Logging for Groq ---
+    log_entry = SimulationLog(
+        map_id=SORTING_ID, 
+        results_data={
+            "type": "sorting",
+            "algorithm": algo_name,
+            "data_size": len(arr),
+            "steps_count": len(steps),
+            "execution_time_ms": round(execution_time_ms, 3),
+            "complexity_estimate": get_complexity_label(algo_name)
+        }
+    )
+    session.add(log_entry)
+    session.commit()
+    session.refresh(log_entry)
+
+    return {
+        "log_id": log_entry.id,
+        "algorithm": algo_name,
+        "steps": steps, 
+        "metrics": log_entry.results_data
+    }
+
+def get_complexity_label(algo):
+    """Helper for the AI Judge to understand the theoretical limits."""
+    complexities = {
+        "bubble": "O(n²)", "selection": "O(n²)", "insertion": "O(n²)",
+        "merge": "O(n log n)", "quick": "O(n log n)", "heap": "O(n log n)",
+        "counting": "O(n+k)", "radix": "O(nk)", "bucket": "O(n+k)"
+    }
+    return complexities.get(algo, "Unknown")
+
+
 
 # --- THE UNIFIED SIMULATION ENGINE ---
 
@@ -184,3 +291,4 @@ async def generate_verdict(request: VerdictRequest, session: Session = Depends(g
         return {"verdict": verdict_text}
     except Exception as e:
         return {"error": str(e)}
+    
