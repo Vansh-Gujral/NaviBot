@@ -11,29 +11,26 @@ def get_heuristic(pos1, pos2):
 def bfs_search(grid_size, start, end, walls):
     rows, cols = grid_size
     queue = deque([start])
-    
     visited_order = []
-    
-    came_from = {start: None}
+    came_from = {start: None} # start points to None
     
     while queue:
         current = queue.popleft()
-        
+        # Add to visited_order BEFORE the end check so the end node is visible
+        if current not in visited_order:
+            visited_order.append(current)
+            
         if current == end:
             return reconstruct_path(came_from, current), visited_order
-            
-        visited_order.append(current)
         
         for dx, dy in [(0, 1), (1, 0), (0, -1), (-1, 0)]:
             neighbor = (current[0] + dx, current[1] + dy)
-            
             if (0 <= neighbor[0] < rows and 0 <= neighbor[1] < cols 
                 and neighbor not in walls and neighbor not in came_from):
-                
                 came_from[neighbor] = current
                 queue.append(neighbor)
                 
-    return [], visited_order 
+    return [], visited_order
 
 
 # Dijkstra's Algorithm (A* with zero heuristic)
@@ -80,7 +77,7 @@ def a_star_search(grid_size, start, end, walls):
     open_set = []
     heapq.heappush(open_set, (0, start))
     
-    came_from = {}
+    came_from = {start: None}
     g_score = {start: 0}
     f_score = {start: get_heuristic(start, end)}
     
@@ -111,8 +108,6 @@ def a_star_search(grid_size, start, end, walls):
                         
     return [], visited_order 
 
-
-import heapq
 
 #  DFS
 def dfs_search(grid_size, start, end, walls):
@@ -363,8 +358,8 @@ def rrt_search(grid_size, start, end, walls, max_iter=500, step_size=2):
 
 
 def reconstruct_path(came_from, current):
-    total_path = [current]
-    while current in came_from:
-        current = came_from[current]
+    total_path = []
+    while current is not None:
         total_path.append(current)
+        current = came_from.get(current) 
     return total_path[::-1]
