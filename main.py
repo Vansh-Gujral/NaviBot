@@ -141,20 +141,26 @@ async def run_simulation(
 
 @app.post("/analytics/verdict/{map_id}")
 async def generate_verdict(map_id: uuid.UUID, session: Session = Depends(get_session)):
-    # 1. Get the Map name
     db_map = session.get(GridMap, map_id)
-    if not db_map:
-        raise HTTPException(status_code=404, detail="Map not found")
-
-    # 2. Get the latest logs for this map (e.g., the last 5 runs)
-    statement = select(SimulationLog).where(SimulationLog.map_id == map_id).order_by(SimulationLog.timestamp.desc()).limit(5)
+    
+    # Fetch the latest logs but ensure we get different algorithms if possible
+    statement = (
+        select(SimulationLog)
+        .where(SimulationLog.map_id == map_id)
+        .order_by(SimulationLog.timestamp.desc())
+        .limit(10) # Look at last 10 runs to find variety
+    )
     logs = session.exec(statement).all()
     
-    if not logs:
-        return {"verdict": "No simulation data available for analysis yet."}
+    # Logic to pick only the best run for each unique algorithm
+    unique_algos = {}
+    for log in logs:
+        algo = log.results_data['algorithm']
+        if algo not in unique_algos:
+            unique_algos[algo] = log.results_data
 
-    # 3. Format the data for Groq
-    results_for_ai = [log.results_data for log in logs]
+    # Now unique_algos contains {"astar": {...}, "bfs": {...}, etc.}
+    results_for_ai = list(unique_algos.values())
 
     # 4. Call Groq
     try:
