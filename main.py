@@ -7,7 +7,7 @@ from sqlmodel import Session, select
 import traceback 
 from pydantic import BaseModel
 from analytics import get_ai_verdict
-from seed import seed_data
+from seed import seed_maps
 
 # Internal Imports
 from database import engine, create_db_and_tables, get_session
