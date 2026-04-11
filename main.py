@@ -44,10 +44,7 @@ SORTING_ID = uuid.UUID("00000000-0000-0000-0000-000000000000")
 @app.on_event("startup")
 def on_startup():
     create_db_and_tables()
-    if data_already_exists():
-        print("Already seeded")
-    else:
-        seed_data()
+    seed_data()
     
     # NEW: Ensure the Sorting ID exists to prevent ForeignKeyViolation
     with Session(engine) as session:
