@@ -7,6 +7,7 @@ from sqlmodel import Session, select
 import traceback 
 from pydantic import BaseModel
 from analytics import get_ai_verdict
+from seed import seed_data
 
 # Internal Imports
 from database import engine, create_db_and_tables, get_session
@@ -43,6 +44,10 @@ SORTING_ID = uuid.UUID("00000000-0000-0000-0000-000000000000")
 @app.on_event("startup")
 def on_startup():
     create_db_and_tables()
+    if data_already_exists():
+        print("Already seeded")
+    else:
+        seed_data()
     
     # NEW: Ensure the Sorting ID exists to prevent ForeignKeyViolation
     with Session(engine) as session:
