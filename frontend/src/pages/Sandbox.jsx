@@ -160,7 +160,7 @@ const Sandbox = () => {
     useEffect(() => {
         const fetchMaps = async () => {
             try {
-                const res = await fetch("http://localhost:8080/maps");
+                const res = await fetch("https://navibot-hh3v.onrender.com/maps");
                 const data = await res.json();
                 setMaps(data);
 
@@ -230,7 +230,7 @@ const Sandbox = () => {
     const fetchAiVerdict = async () => {
         setIsAnalyzing(true);
         try {
-            const res = await fetch("http://localhost:8080/analytics/verdict", {
+            const res = await fetch("https://navibot-hh3v.onrender.com/analytics/verdict", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
