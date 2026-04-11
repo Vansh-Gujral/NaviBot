@@ -1,3 +1,4 @@
+import os
 from sqlmodel import SQLModel, create_engine, Session
 
 # DATABASE_URL = "postgresql://postgres:mysecretpassword@localhost:5432/navibot_db"
