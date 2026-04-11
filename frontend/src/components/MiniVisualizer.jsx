@@ -214,7 +214,7 @@ const MiniVisualizer = ({ instanceId, algo, mapData, runToken, onComplete, onAni
 
             if (sessionId) {
                 try {
-                    const dbRes = await fetch(`http://localhost:8080/logs/${sessionId}`);
+                    const dbRes = await fetch(`https://navibot-hh3v.onrender.com/logs/${sessionId}`);
                     const dbData = await dbRes.json();
                     huntForTime(dbData);
                 } catch (dbError) {
