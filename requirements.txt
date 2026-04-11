@@ -1,7 +1,8 @@
 fastapi
 uvicorn
 gunicorn
-psycopg2-binary
-sqlalchemy
-python-dotenv
 sqlmodel
+SQLAlchemy
+psycopg2-binary
+groq
+httpx
