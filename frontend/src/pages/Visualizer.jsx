@@ -148,7 +148,7 @@ const Visualizer = () => {
         };
 
         try {
-            const mapRes = await fetch("http://localhost:8080/maps/save", {
+            const mapRes = await fetch("https://navibot-hh3v.onrender.com/maps/save", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(mapPayload)
@@ -158,7 +158,7 @@ const Visualizer = () => {
             const mapData = await mapRes.json();
             setCurrentMapId(mapData.id);
 
-            const simRes = await fetch(`http://localhost:8080/simulate/${algo}/${mapData.id}`, {
+            const simRes = await fetch(`https://navibot-hh3v.onrender.com/simulate/${algo}/${mapData.id}`, {
                 method: "POST"
             });
 

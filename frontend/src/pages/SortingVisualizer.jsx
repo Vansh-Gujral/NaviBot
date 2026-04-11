@@ -133,7 +133,7 @@ const SortingVisualizer = () => {
         setIsFetching(true);
         setStatus("Calculating steps...");
         try {
-            const response = await fetch(`http://localhost:8080/simulate/sort/${algo}`, {
+            const response = await fetch(`https://navibot-hh3v.onrender.com/simulate/sort/${algo}`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ array: array })
