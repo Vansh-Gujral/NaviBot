@@ -1,0 +1,482 @@
+/* ===============================
+   LAYOUT & UTILS
+=============================== */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* ===============================
+   NAVBAR
+=============================== */
+.navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  z-index: 100;
+}
+
+/* --- Minimalist Glowing Underline Navbar --- */
+.navbar .btn {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  /* Remove rounded corners for a clean line */
+  position: relative;
+  padding: 0.5rem 1rem;
+  color: #8b949e;
+  /* Muted color for inactive tabs */
+  box-shadow: none !important;
+  /* Remove the old box glow */
+}
+
+/* The Underline Effect */
+.navbar .btn::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  /* Position right under the text */
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #00ff9d;
+  transform: scaleX(0);
+  /* Hidden by default */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* When the Button is Active (Primary) */
+.navbar .btn-primary {
+  color: #ffffff !important;
+  /* Brighter text when active */
+}
+
+.navbar .btn-primary::after {
+  transform: scaleX(1);
+  /* Show the underline */
+  /* The Neon Glow for the line */
+  box-shadow: 0 0 10px #00ff9d, 0 0 5px #00ff9d;
+}
+
+/* Hover Effect for Inactive Buttons */
+.navbar .btn-ghost:hover {
+  color: #ffffff;
+  background: transparent !important;
+}
+
+.navbar .btn-ghost:hover::after {
+  transform: scaleX(0.7);
+  /* Subtle line hint on hover */
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.logo-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-green);
+  display: inline-block;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: var(--text-primary);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav-link-dev {
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-link-dev:hover {
+  color: var(--accent-green);
+}
+
+.btn {
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-ghost {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--text-primary);
+}
+
+.btn-ghost:hover {
+  border-color: var(--text-primary);
+}
+
+.btn-primary {
+  background-color: var(--accent-green);
+  color: #000000;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-green-hover);
+}
+
+/* ===============================
+   HERO SECTION
+=============================== */
+/* ===============================
+   HERO SECTION
+=============================== */
+.hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 120px;
+  padding-bottom: 120px;
+  position: relative;
+  overflow: hidden;
+  /* Contains the massive glow */
+  text-align: center;
+  min-height: 85vh;
+  /* Ensures it fills most of the screen */
+}
+
+/* Faint background grid */
+.hero-grid-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  background-position: center bottom;
+  z-index: 0;
+  mask-image: linear-gradient(to bottom, transparent, black 40%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 40%, transparent);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  max-width: 1000px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-headline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 2rem;
+}
+
+/* The Massive Dark Gray Text */
+.text-muted-dark {
+  color: #21262d;
+  /* Deep GitHub-style dark gray */
+  font-size: clamp(4rem, 8vw, 6.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+/* The Bright White Text */
+.text-white {
+  color: #ffffff;
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+}
+
+.hero-subhead {
+  color: #8b949e;
+  font-size: 1.25rem;
+  max-width: 650px;
+  margin: 0 auto 3rem;
+  line-height: 1.6;
+}
+
+.hero-btn-container {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  z-index: 20;
+}
+
+
+/* ===============================
+   THE GLOWING FLOOR
+=============================== */
+.hero-floor {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 250px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  z-index: 5;
+  pointer-events: none;
+  /* Prevents the glow box from blocking button clicks! */
+}
+
+.hero-glow {
+  position: absolute;
+  bottom: -150px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1200px;
+  height: 400px;
+  /* Beautiful layered green glow */
+  background: radial-gradient(ellipse at center, rgba(0, 255, 157, 0.15) 0%, rgba(0, 255, 157, 0.05) 40%, transparent 70%);
+  filter: blur(50px);
+  z-index: 1;
+}
+
+.hero-particle {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 10%, rgba(0, 255, 157, 0.8) 50%, transparent 90%);
+  box-shadow: 0 -2px 15px rgba(0, 255, 157, 0.6);
+  z-index: 2;
+}
+
+.hero-road {
+  position: relative;
+  z-index: 10;
+  width: 120px;
+  height: 150px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0));
+  clip-path: polygon(20% 100%, 80% 100%, 55% 0, 45% 0);
+  opacity: 0.9;
+}
+
+/* ===============================
+   FEATURES CARDS (Adventure Section)
+=============================== */
+.adventure-section {
+  padding: 4rem 40px 8rem;
+  background-color: var(--bg-primary);
+  position: relative;
+  z-index: 20;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.dev-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 3rem;
+  position: relative;
+  overflow: hidden;
+  text-align: left;
+  transition: all 0.3s ease;
+}
+
+.dev-card:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-5px);
+}
+
+.dev-card h3 {
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.dev-card p {
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  font-size: 1rem;
+}
+
+.btn-link {
+  color: var(--accent-green);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-link:hover {
+  color: var(--accent-green-hover);
+}
+
+/* ===============================
+   FOOTER
+=============================== */
+.footer {
+  border-top: 1px solid var(--border-color);
+  padding: 4rem 40px 2rem;
+  background-color: var(--bg-primary);
+  position: relative;
+  z-index: 20;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 4rem;
+  max-width: 1200px;
+  margin: 0 auto 4rem;
+}
+
+@media (max-width: 992px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+.footer-brand .logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.footer-brand p {
+  color: var(--text-muted);
+  margin-top: 1.5rem;
+  max-width: 300px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.footer-column h4 {
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.footer-links {
+  list-style: none;
+}
+
+.footer-links li {
+  margin-bottom: 0.875rem;
+}
+
+.footer-links a {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.footer-links a:hover {
+  color: var(--text-primary);
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--border-color);
+  padding-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Pushes copyright left, links right */
+  align-items: center;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  flex-wrap: wrap; /* Allows wrapping on mobile phones */
+  gap: 1.5rem;
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap; /* Keeps it responsive */
+}
+
+.developer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #ffffff; /* Makes your names pop slightly more */
+  font-weight: 500;
+}
+
+.developer a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  transition: all 0.2s ease;
+}
+
+/* Adds the cyberpunk green glow when hovering over the Github/LinkedIn icons */
+.developer a:hover {
+  color: var(--accent-green);
+  transform: translateY(-2px);
+}

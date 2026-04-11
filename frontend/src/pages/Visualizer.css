@@ -1,0 +1,197 @@
+.visualizer-page {
+    padding-top: 100px;
+    min-height: calc(100vh - 90px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: var(--bg-primary);
+    position: relative;
+    z-index: 10;
+}
+
+.visualizer-header {
+    width: 100%;
+    max-width: 1400px;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.visualizer-title {
+    color: var(--text-primary);
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.visualizer-title span {
+    color: var(--accent-green);
+}
+
+.visualizer-controls {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.visualizer-stats {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    font-family: monospace;
+}
+
+.grid-container {
+    background-color: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    margin-bottom: 4rem;
+}
+
+.grid {
+    display: grid;
+    /* Grid template rows/cols dynamically set in JS */
+}
+
+.node {
+    width: 25px;
+    height: 25px;
+    border: 1px solid rgba(255, 255, 255, 1);
+    /* very subtle gridlines */
+    background-color: transparent;
+    transition: background-color 0.1s;
+}
+
+/* Base states */
+.node-start {
+    background-color: #ff3366 !important;
+    border-radius: 4px;
+    box-shadow: 0 0 10px #ff3366, inset 0 0 5px rgba(0, 0, 0, 0.5);
+    z-index: 5;
+    position: relative;
+    animation: startPulse 2s infinite ease-in-out;
+}
+
+.node-end {
+    background-color: #bb86fc !important;
+    border-radius: 4px;
+    box-shadow: 0 0 10px #bb86fc, inset 0 0 5px rgba(0, 0, 0, 0.5);
+    z-index: 5;
+    position: relative;
+    animation: endPulse 2s infinite ease-in-out;
+}
+
+.node-wall {
+    background-color: #2a2a35;
+    border: 1px solid #1c1c24;
+    border-radius: 2px;
+    transition: all 0.2s ease;
+}
+
+/* Animations */
+.node-visited {
+    animation-name: visitedAnimation;
+    animation-duration: 1.5s;
+    animation-timing-function: ease-out;
+    animation-delay: 0;
+    animation-direction: alternate;
+    animation-iteration-count: 1;
+    animation-fill-mode: forwards;
+    animation-play-state: running;
+}
+
+@keyframes visitedAnimation {
+    0% {
+        transform: scale(0.3);
+        background-color: rgba(0, 217, 159, 0.75);
+        border-radius: 100%;
+    }
+
+    50% {
+        background-color: rgba(44, 246, 179, 0.5);
+    }
+
+    75% {
+        transform: scale(1.2);
+        background-color: rgba(44, 246, 179, 0.2);
+    }
+
+    100% {
+        transform: scale(1);
+        background-color: rgba(44, 246, 179, 0.05);
+        border: 1px solid rgba(44, 246, 179, 0.1);
+    }
+}
+
+.node-path {
+    animation-name: pathAnimation;
+    animation-duration: 0.5s;
+    animation-timing-function: ease-out;
+    animation-delay: 0;
+    animation-direction: alternate;
+    animation-iteration-count: 1;
+    animation-fill-mode: forwards;
+    animation-play-state: running;
+    z-index: 2;
+    position: relative;
+}
+
+@keyframes pathAnimation {
+    0% {
+        transform: scale(0.6);
+        background-color: #2CF6B3;
+    }
+
+    50% {
+        transform: scale(1.2);
+        background-color: #b3ffe1;
+        box-shadow: 0 0 20px #2CF6B3;
+    }
+
+    100% {
+        transform: scale(1);
+        background-color: #2CF6B3;
+        box-shadow: 0 0 15px rgba(44, 246, 179, 0.6);
+        border-radius: 2px;
+    }
+}
+
+@keyframes startPulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 10px #ff3366;
+    }
+
+    50% {
+        transform: scale(1.1);
+        box-shadow: 0 0 20px #ff3366;
+    }
+
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 10px #ff3366;
+    }
+}
+
+@keyframes endPulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 10px #bb86fc;
+    }
+
+    50% {
+        transform: scale(1.1);
+        box-shadow: 0 0 20px #bb86fc;
+    }
+
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 10px #bb86fc;
+    }
+}
