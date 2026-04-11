@@ -64,6 +64,9 @@ def on_startup():
             print("✅ Database Synchronized: Sorting Placeholder Created.")
 
 # --- Map Management APIs ---
+@app.get("/")
+def home():
+    return {"message": "NaviBot API is running 🚀"}
 
 @app.post("/maps/save")
 async def save_or_update_map(
