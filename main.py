@@ -44,7 +44,7 @@ SORTING_ID = uuid.UUID("00000000-0000-0000-0000-000000000000")
 @app.on_event("startup")
 def on_startup():
     create_db_and_tables()
-    seed_data()
+    seed_maps()
     
     # NEW: Ensure the Sorting ID exists to prevent ForeignKeyViolation
     with Session(engine) as session:
