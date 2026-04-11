@@ -12,7 +12,7 @@ const Maps = ({ hideHeader }) => {
     useEffect(() => {
         const fetchMaps = async () => {
             try {
-                const response = await fetch("http://localhost:8080/maps");
+                const response = await fetch("https://navibot-hh3v.onrender.com/maps");
                 if (!response.ok) throw new Error("Failed to fetch maps");
                 const data = await response.json();
 
