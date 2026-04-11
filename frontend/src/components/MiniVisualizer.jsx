@@ -191,7 +191,8 @@ const MiniVisualizer = ({ instanceId, algo, mapData, runToken, onComplete, onAni
         requestRef.current = requestAnimationFrame(animateVisualClock);
 
         try {
-            const res = await fetch(`http://localhost:8080/simulate/${algo.slug}/${mapData.id}`, { method: 'POST' });
+            // const res = await fetch(`http://localhost:8080/simulate/${algo.slug}/${mapData.id}`, { method: 'POST' });
+            const res = await fetch(`https://navibot-hh3v.onrender.com/simulate/${algo.slug}/${mapData.id}`, { method: 'POST' });
             if (!res.ok) throw new Error("Connection to AI Core failed");
 
             const data = await res.json();
